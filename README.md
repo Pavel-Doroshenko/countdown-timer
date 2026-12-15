@@ -1,16 +1,53 @@
-# React + Vite
+# Таймер обратного отсчета (Countdown Timer)
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Интерактивное веб-приложение на React с визуализацией оставшегося времени в виде анимированного кругового прогресс-бара.
 
-Currently, two official plugins are available:
+## Функционал
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+* **Настройка времени:** ввод длительности таймера в минутах (от 1 до 99 минут) с автоматической валидацией.
+* **Форматирование времени:** отображение обратного отсчета в формате `ММ:СС` с ведущими нулями.
+* **Круговой прогресс-бар:** плавная SVG-анимация заполнения круга (`stroke-dashoffset`), синхронизированная с каждой секундой отсчета.
+* **Уведомления:** автоматическое оповещение (`alert`) при уменьшении оставшегося времени на каждую полную минуту и при завершении отсчета.
+* **Управление и индикация:** кнопки «Старт», «Пауза» и «Сброс», а также визуальный индикатор активности (спиннер) во время работы таймера.
 
-## React Compiler
+## Стек технологий
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+* **React** (функциональные компоненты, хуки `useState`, `useEffect`)
+* **Vite** (сборка и сервер разработки)
+* **SVG / CSS3** (круговой прогресс-бар и анимация спиннера)
 
-## Expanding the Oxlint configuration
+## Установка и запуск
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+Для локального запуска проекта на компьютере должен быть установлен [Node.js](https://nodejs.org).
+
+1. **Клонируйте репозиторий и перейдите в папку проекта:**
+   ```bash
+   git clone <URL_вашего_репозитория>
+   cd countdown-timer
+   ```
+
+2. **Установите зависимости:**
+   ```bash
+   npm install
+   ```
+
+3. **Запустите сервер разработки:**
+   ```bash
+   npm run dev
+   ```
+
+4. **Откройте приложение в браузере:**
+   Перейдите по локальному адресу, который появится в терминале (обычно `http://localhost:5173`).
+
+## Структура проекта
+
+```text
+countdown-timer/
+├── src/
+│   ├── App.jsx       # Основная логика таймера и SVG-прогресс-бара
+│   ├── App.css       # Стили компонента и CSS-анимации
+│   └── main.jsx      # Точка входа приложения
+├── index.html        # Базовый HTML-шаблон
+├── package.json      # Зависимости и скрипты запуска
+└── README.md         # Документация проекта
+```
